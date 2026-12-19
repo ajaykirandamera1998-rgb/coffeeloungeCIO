@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coffee Lounge CIO</title>
+<meta name="theme-color" content="#FFCB2E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Figtree:wght@400;600;800&family=Bungee&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="parts/style.css">
+</head><body>
+<div id="progress"></div>
+<div id="wipe"><img src="images/logo.webp" alt=""></div>
+<div id="curA"></div><div id="curB"></div>
+
+<!-- LOADER: the logo fills with colour while the intro downloads -->
+<div id="loader"><div class="lg"><img class="base" src="images/logo.webp" alt=""><img class="fill" id="lFill" src="images/logo.webp" alt=""></div><sakuga-progress id="lProg" label="Loading the Coffee Lounge intro"></sakuga-progress></div>
+
+<!-- SCREEN 1 · INTRO (plays by itself, no buttons). At its end the "Open Menu" button fades in. -->
+<section id="intro"><video id="introVid" muted playsinline webkit-playsinline preload="auto" aria-label="Hamara Warangal intro"></video>
+  <button class="big" id="openMenu" hidden>Open Menu</button></section>
+
+<!-- SCREEN 2 · THE EIGHT STALLS (cards are dealt onto the table) -->
+<section id="stalls" hidden>
+  <img class="mini-logo" src="images/logo.webp" alt="Coffee Lounge CIO">
+  <small class="eyebrow">Hanamkonda · Feed the vibe · Stuffed with Games</small>
+  <h2 id="stallsTitle">Eight kitchens. One table. Zero chill.</h2><div id="stallGrid"></div>
+</section>
+
+<!-- SCREEN 3 · THE STALL: hero + menu -->
+<main id="app" hidden>
+  <div class="topbar">
+    <header><button id="backStalls" aria-label="All stalls">&lsaquo;</button>
+      <img src="images/logo.webp" alt="Coffee Lounge CIO"><span id="tableTag"></span></header>
+    <nav id="stallBar"></nav>
+  </div>
+  <section id="hero"></section>
+  <div class="ticker" id="ticker" aria-hidden="true"></div>
+  <div class="ticker b2" id="ticker2" aria-hidden="true"></div>
+  <div class="mhead"><small class="eyebrow">Fresh from the kitchen</small><h3 id="mTitle"></h3></div>
+  <div class="search"><svg class="sicon" viewBox="0 0 24 24" fill="none" stroke="#1B0F08" stroke-width="3" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><input id="q" type="search" placeholder="Search dishes, like paneer or shake" autocomplete="off" enterkeyhint="search" aria-label="Search dishes"><button class="sx" id="qx" hidden aria-label="Clear search">×</button></div>
+  <nav id="cats"></nav>
+  <div id="list"></div>
+  <p class="hint">Tip: hold an icon and drag it to the tray, or tap +</p>
+  <div id="allview"></div>
+</main>
+
+<!-- Footer: where, when, how to reach us -->
+<footer id="siteFoot">
+  <div class="awn" aria-hidden="true"></div>
+  <img src="images/logo.webp" alt="Coffee Lounge CIO">
+  <p class="fh">Hamara <b>Coffee Lounge</b></p>
+  <div class="fgrid">
+    <a href="https://www.google.com/maps/search/?api=1&query=SBI+In+touch+ATM+2nd+floor+Ramakrishna+Colony+Phase+1+Teachers+Colony+Hanamkonda+Telangana+506370" target="_blank" rel="noopener"><small><span class="i3d fi" data-icon="pin">📍</span>Find us</small>SBI In touch ATM, 2nd floor, Ramakrishna Colony, Phase 1, Teachers Colony, Hanamkonda, Telangana 506370</a>
+    <a href="tel:+918688263013"><small><span class="i3d fi" data-icon="phone">📞</span>Call us</small>086882 63013</a>
+    <div><small><span class="i3d fi" data-icon="clock">🕙</span>Open every day</small>10:30 AM to 11:00 PM</div>
+    <a href="https://www.instagram.com/coffee__lounge__/" target="_blank" rel="noopener"><small>Follow us</small>@coffee__lounge__</a>
+  </div>
+  <p class="fine">Pay at the counter · Made with love in Warangal</p>
+</footer>
+
+<!-- Always on top: the tray (cart) bar and Pandu Mama's dock -->
+<div id="tray" hidden><button id="trayBtn"></button></div>
+<div id="dock">
+  <img src="images/panda.webp" alt="">
+  <div><b>Pandu Mama AI</b><small>Not sure what to eat? Ask me</small></div>
+  <button id="micBtn" aria-label="Speak"><span class="i3d mic" data-icon="mic">🎤</span></button>
+  <button id="chatBtn" class="pill">Open Chat</button>
+</div>
+
+<!-- Pandu chat -->
+<section id="chat" class="sheet" hidden>
+  <div class="grab"></div>
+  <h3><img src="images/panda.webp" alt=""><span>Pandu Mama AI<small>Ask me anything to order</small></span>
+    <button id="voiceBtn" aria-label="Voice on/off">🔊</button><button id="chatClose" aria-label="Close">✕</button></h3>
+  <div id="chatLog"></div>
+  <div id="quick"></div>
+  <form id="chatForm"><input id="chatText" placeholder="Tell me what you feel like…" autocomplete="off"><button class="pill">Send</button></form>
+</section>
+
+<!-- Cart -->
+<section id="cart" class="sheet paper" hidden>
+  <div class="grab"></div>
+  <h3><span><span class="i3d sm" data-icon="cart">🛒</span> Your tray</span><button id="cartClose" aria-label="Close">✕</button></h3>
+  <div id="cartLines"></div>
+  <div id="cartPair"></div>
+  <p class="total"><span>Total</span><b id="cartTotal"></b></p>
+  <label>Table number <input id="table" inputmode="numeric" placeholder="e.g. 12"></label>
+  <p id="tableErr" class="err" hidden>Please enter your table number.</p>
+  <div class="slideOrder"><sakuga-unlock id="placeSlide" text="Slide to place your order" done-text="Order sent!" label="Slide to place your order"></sakuga-unlock></div>
+</section>
+
+<!-- Order placed -->
+<section id="done" class="full" hidden>
+  <span class="i3d" data-icon="bell">🔔</span>
+  <h2>Ate that!<br>Order's in.</h2><p id="doneInfo"></p>
+  <button class="big" id="playBtn"><span class="i3d sm" data-icon="gift">🎁</span> Play while you wait</button>
+  <button class="ghost" id="moreBtn">Order something more</button>
+</section>
+
+<!-- Game (its own file: parts/game.html) -->
+<section id="game" class="full" hidden><button id="gameBack">‹ Back to my order</button><iframe id="gameFrame" title="Game"></iframe></section>
+
+<!-- Winner card -->
+<section id="card" class="full" hidden>
+  <img id="cardImg" alt="Your winner card">
+  <canvas id="cardCanvas" width="1080" height="1080" hidden></canvas>
+  <p class="cardTip">Press and hold the card to save it, then post it and challenge your friends!</p>
+  <div class="row2"><button class="big" id="cardSave">Download</button><button class="big" id="cardShare" hidden>Share</button></div>
+  <button class="ghost" id="cardClose">Close</button>
+</section>
+
+<!-- Skippable "collect your treat" pop, shown after the winner card -->
+<section id="lead" hidden role="dialog" aria-modal="true" aria-labelledby="leadH">
+  <div class="leadbox">
+    <span class="i3d" data-icon="gift">🎁</span>
+    <h3 id="leadH">Nice one! Want a treat?</h3>
+    <p>Leave your details and we'll send you offers and a birthday surprise. Totally optional.</p>
+    <input type="text" id="leadName" placeholder="Your name" maxlength="60" autocomplete="name">
+    <input type="tel" id="leadPhone" placeholder="Phone number" maxlength="20" autocomplete="tel">
+    <input type="email" id="leadEmail" placeholder="or Email" maxlength="80" autocomplete="email">
+    <label class="lbd"><span><span class="i3d fi" data-icon="cake">🎂</span> Birthday (optional)</span><input type="date" id="leadBday"></label>
+    <label class="tick"><input type="checkbox" id="leadAgree"><span>I agree to get offers and birthday wishes from Coffee Lounge CIO.</span></label>
+    <div id="leadErr"></div>
+    <button class="big" id="leadSave">Send me the treat</button>
+    <button class="ghost" id="leadSkip">Skip for now</button>
+  </div>
+</section>
+
+<div id="toast"></div>
+
+<!-- The parts, in the order they are needed. Each file does ONE job. -->
+<script src="parts/sakuga/button.js"></script>
+<script src="parts/sakuga/progress.js"></script>
+<script src="parts/sakuga/unlock.js"></script>
+<script src="parts/theme.js"></script>
+<script src="parts/vendor/gsap.min.js"></script>
+<script src="parts/vendor/ScrollTrigger.min.js"></script>
+<script src="parts/config.js"></script>
+<script src="parts/fx.js"></script>
+<script src="parts/menu-data.js"></script>
+<script src="parts/cart.js"></script>
+<script src="parts/hero.js"></script>
+<script src="parts/strips.js"></script>
+<script src="parts/menu.js"></script>
+<script src="parts/stalls.js"></script>
+<script src="parts/press.js"></script>
+<script src="parts/stallfx.js"></script>
+<script src="parts/allview.js"></script>
+<script src="parts/voice.js"></script>
+<script src="parts/pandu.js"></script>
+<script src="parts/winner-card.js"></script>
+<script src="parts/start.js"></script>
+</body></html>
